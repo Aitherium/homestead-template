@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My homestead</title>
+  <meta name="description" content="A homestead on aitherium.org.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --bg: #050507;
+      --ink: #EDEFF5;
+      --dim: rgba(237, 239, 245, .55);
+      --line: rgba(255, 255, 255, .08);
+      --accent: #5EC9CC;
+      --glow: rgba(94, 201, 204, .35);
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font: 400 16px/1.6 var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(60vw 50vh at 50% 0%, rgba(94, 201, 204, .06), transparent 70%),
+        var(--bg);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-bottom: 1px solid var(--line);
+      font: 500 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--dim);
+    }
+    .bar svg { width: 18px; height: 18px; color: var(--ink); }
+    .bar .host { margin-left: auto; text-transform: none; letter-spacing: .04em; }
+    main {
+      flex: 1; width: 100%; max-width: 980px; margin: 0 auto;
+      padding: 72px 24px 48px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start;
+    }
+    .kicker { font: 500 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+    h1 {
+      margin: 14px 0 18px; font-weight: 300; letter-spacing: -.02em;
+      font-size: clamp(40px, 7vw, 72px); line-height: 1.02;
+    }
+    p { margin: 0 0 14px; color: var(--dim); max-width: 34em; }
+    p strong { color: var(--ink); font-weight: 500; }
+    .notes { margin-top: 36px; border-top: 1px solid var(--line); }
+    .notes li {
+      list-style: none; display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
+      color: var(--dim); font-size: 15px;
+    }
+    .notes { padding: 0; }
+    .notes time { font: 400 12px/1.9 var(--mono); color: var(--dim); min-width: 88px; }
+    .notes span { color: var(--ink); }
+    aside .kicker { margin-bottom: 12px; }
+    footer {
+      padding: 20px 24px; border-top: 1px solid var(--line);
+      font: 400 12px/1.4 var(--mono); color: var(--dim); display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
+      .bar .host { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <!-- The Aitherium mark (triangle-eye), inline so the page has no external image. -->
+    <svg viewBox="0 0 512 512" fill="none" aria-hidden="true">
+      <g transform="translate(256 256) scale(0.86) translate(-256 -256)">
+        <polygon points="256,96 400,360 112,360" stroke="currentColor" stroke-width="26" stroke-linejoin="round"/>
+        <circle cx="256" cy="262" r="52" fill="currentColor"/>
+        <circle cx="256" cy="262" r="26" fill="#050507"/>
+        <circle cx="256" cy="262" r="10" fill="currentColor"/>
+      </g>
+    </svg>
+    <span>homestead</span>
+    <span class="host" id="host">yourname.aitherium.org</span>
+  </header>
+
+  <main>
+    <section>
+      <div class="kicker">welcome in</div>
+      <h1>A home on the web.</h1>
+      <p>This is my corner of <strong>aitherium.org</strong>. It is a plain static site: edit
+        <strong>index.html</strong> in the repository and push. GitHub Pages publishes it in a minute or two.</p>
+      <p>My Sprite lives here too. It grows as this place grows.</p>
+      <ul class="notes">
+        <li><time>today</time><span>Moved in. Unpacked the first page.</span></li>
+        <li><time>next</time><span>Replace this list with what you are making.</span></li>
+      </ul>
+    </section>
+
+    <aside>
+      <div class="kicker">resident</div>
+      <!-- The Sprite embed. data-homestead is optional on <name>.aitherium.org:
+           the script reads the name from the address when it is empty. -->
+      <div data-aither-sprite data-homestead=""></div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>a homestead on aitherium.org · Aitherium · the element of creation</span>
+    <a href="https://aitherium.com/?app=homestead">get your own</a>
+  </footer>
+
+  <script>
+    // Show this page's own address in the menubar. Reads the hostname only.
+    (function () {
+      var h = window.location.hostname;
+      if (h) document.getElementById('host').textContent = h;
+    })();
+  </script>
+  <script src="./sprite-embed.js" defer></script>
+</body>
+</html>
